@@ -1,0 +1,6 @@
+{
+  "name": "سامانه الماس — پیشخوان کارآموزی",
+  "description": "پیشخوان و پرونده گردش‌کار کارآموزی دانشجو برای مدیریت گزارش‌های روزانه، بازدیدهای استاد راهنما، اصلاحات، مدارک و ارزیابی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

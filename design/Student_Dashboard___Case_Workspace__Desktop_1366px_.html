@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALMAS — پیشخوان و پرونده کارآموزی دانشجو (دسکتاپ)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab9b11647676b13e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'ai-accent': '#4F46E5',
+        'on-ai-accent': '#FFFFFF',
+        'ai-surface': '#EEF2FF',
+        'on-ai-surface': '#312E81',
+        'ai-border': '#C7D2FE',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '34px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen">
+
+  <div class="flex min-h-screen w-full">
+    <!-- Right-side Collapsible Navigation Sidebar (260px) -->
+    <aside class="w-[260px] shrink-0 bg-surface border-l border-outline-variant flex flex-col min-h-screen">
+      <div class="h-16 px-4 border-b border-outline-variant flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">سامانه الماس</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">گردش‌کار کارآموزی</span>
+          </div>
+        </div>
+        <button type="button" aria-label="جمع کردن منو" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_open</span>
+        </button>
+      </div>
+
+      <nav aria-label="منوی اصلی" class="flex-1 p-3 space-y-1">
+        <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">پیشخوان دانشجو</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">پرونده کارآموزی من</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_calendar</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">گزارش‌های روزانه</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">بازدیدها و ارزیابی</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-outline-variant bg-surface-container-low">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">شناسه پرونده</span>
+          <span dir="ltr" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INT-1404-0812</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header (64px) -->
+      <header class="h-16 bg-surface border-b border-outline-variant px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <nav aria-label="مسیر صفحه" class="flex items-center gap-2 text-body-sm">
+          <a href="#" class="text-on-surface-variant hover:text-primary">الماس</a>
+          <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+          <span class="text-on-surface font-label text-label-lg" data-design-text-token="label-lg">پیشخوان و پرونده کارآموزی</span>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <label class="flex items-center gap-2">
+            <span class="sr-only">انتخاب نیم‌سال تحصیلی</span>
+            <select class="rounded border border-outline-variant bg-surface-container-low px-3 py-1.5 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option selected>نیم‌سال اول ۱۴۰۵–۱۴۰۴</option>
+              <option>نیم‌سال دوم ۱۴۰۴–۱۴۰۳</option>
+            </select>
+          </label>
+          <button type="button" aria-label="اعلان‌ها (۲ مورد جدید)" class="relative p-2 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1.5 -left-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-danger text-on-danger text-label-sm tabular-nums">۲</span>
+          </button>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant">
+            <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-sm font-label">ع</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">علی محمدی</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container">دانشجو</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 p-6 space-y-5 max-w-[1100px] w-full mx-auto">
+        <!-- Student Header + State Preview Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-3">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">پرونده کارآموزی نیم‌سال اول</h1>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container text-label-sm font-label">نیازمند اصلاح</span>
+            </div>
+            <div class="flex items-center gap-4 mt-1 text-body-sm text-on-surface-variant">
+              <span>شماره دانشجویی: <span dir="ltr" class="font-mono text-mono-md text-on-surface tabular-nums">401123045</span></span>
+              <span>ایمیل: <span dir="ltr" class="font-mono text-mono-md text-on-surface">a.mohammadi@almas.ac.ir</span></span>
+            </div>
+          </div>
+
+          <!-- Interactive View State Switcher -->
+          <div class="flex items-center gap-1.5 bg-surface border border-outline-variant rounded p-1" role="group" aria-label="تغییر وضعیت نمایش">
+            <button type="button" onclick="setWorkspaceState(&#39;normal&#39;)" class="state-btn px-2.5 py-1 rounded text-label-sm font-label bg-primary text-on-primary" data-state="normal">عادی</button>
+            <button type="button" onclick="setWorkspaceState(&#39;loading&#39;)" class="state-btn px-2.5 py-1 rounded text-label-sm font-label text-on-surface-variant hover:bg-surface-container" data-state="loading">بارگذاری</button>
+            <button type="button" onclick="setWorkspaceState(&#39;empty&#39;)" class="state-btn px-2.5 py-1 rounded text-label-sm font-label text-on-surface-variant hover:bg-surface-container" data-state="empty">خالی</button>
+            <button type="button" onclick="setWorkspaceState(&#39;error&#39;)" class="state-btn px-2.5 py-1 rounded text-label-sm font-label text-on-surface-variant hover:bg-surface-container" data-state="error">خطا</button>
+            <button type="button" onclick="setWorkspaceState(&#39;success&#39;)" class="state-btn px-2.5 py-1 rounded text-label-sm font-label text-on-surface-variant hover:bg-surface-container" data-state="success">موفقیت</button>
+          </div>
+        </div>
+
+        <!-- Prominent Alert Banner: Revision Requested + RenewalRequired Warning -->
+        <div role="alert" class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-md bg-danger-container text-on-danger-container border border-outline-variant">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[22px] text-danger mt-0.5" aria-hidden="true">error</span>
+            <div class="space-y-0.5">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg">هشدار وضعیت بحرانی و درخواست اصلاح</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">۱) گزارش هفته چهارم نیازمند اصلاح شرح فعالیت‌هاست. ۲) در صورت ثبت غیبت دوم بازدید استاد، وضعیت پرونده به <span dir="ltr" class="font-mono font-semibold">RenewalRequired</span> تغییر می‌یابد.</p>
+            </div>
+          </div>
+          <button type="button" onclick="switchTab(&#39;revisions&#39;)" class="px-3.5 py-2 rounded bg-danger text-on-danger text-label-md font-label hover:opacity-90">مشاهده موارد اصلاحی</button>
+        </div>
+
+        <!-- Next Action Banner -->
+        <section class="bg-primary-container border border-outline-variant rounded-md p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">اقدام بعدی شما</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">اصلاح گزارش روزانه تاریخ <span dir="ltr" class="font-mono tabular-nums">1404/08/14</span> و ارسال مجدد برای تأیید استاد راهنما</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover text-label-lg font-label">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>ثبت گزارش روزانه جدید</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-container text-label-lg font-label">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">upload_file</span>
+              <span>بارگذاری مدرک</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Workflow Status Stepper (8 Steps) -->
+        <section class="bg-surface border border-outline-variant rounded-md p-4">
+          <ol class="grid grid-cols-8 gap-2 items-start">
+            <li class="flex flex-col items-center text-center gap-1">
+              <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span></span>
+              <span class="font-label text-label-sm text-on-surface">پیش‌نویس</span>
+            </li>
+            <li class="flex flex-col items-center text-center gap-1">
+              <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span></span>
+              <span class="font-label text-label-sm text-on-surface">استاد راهنما</span>
+            </li>
+            <li class="flex flex-col items-center text-center gap-1">
+              <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span></span>
+              <span class="font-label text-label-sm text-on-surface">مدیر گروه</span>
+            </li>
+            <li class="flex flex-col items-center text-center gap-1">
+              <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span></span>
+              <span class="font-label text-label-sm text-on-surface">دفتر صنعت</span>
+            </li>
+            <li class="flex flex-col items-center text-center gap-1">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary ring-4 ring-primary-container flex items-center justify-center font-mono text-label-sm">۵</span>
+              <span class="font-label text-label-sm text-primary">در حال اجرا</span>
+            </li>
+            <li class="flex flex-col items-center text-center gap-1">
+              <span class="w-6 h-6 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center font-mono text-label-sm">۶</span>
+              <span class="font-label text-label-sm text-on-surface-variant">مدارک نهایی</span>
+            </li>
+            <li class="flex flex-col items-center text-center gap-1">
+              <span class="w-6 h-6 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center font-mono text-label-sm">۷</span>
+              <span class="font-label text-label-sm text-on-surface-variant">نمره‌دهی</span>
+            </li>
+            <li class="flex flex-col items-center text-center gap-1">
+              <span class="w-6 h-6 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center font-mono text-label-sm">۸</span>
+              <span class="font-label text-label-sm text-on-surface-variant">تکمیل‌شده</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- KPI Strip -->
+        <section class="grid grid-cols-3 gap-4">
+          <div class="bg-surface border border-outline-variant rounded-md p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">ساعات تأییدشده روزانه</span>
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">schedule</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-headline text-headline-lg text-on-surface tabular-nums">۱۴۴</span>
+              <span class="text-body-sm text-on-surface-variant tabular-nums">از ۲۴۰ ساعت (۶۰٪)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+              <div class="h-full bg-primary rounded-full w-3/5"></div>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-md p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">بازدیدهای استاد راهنما</span>
+              <span class="material-symbols-outlined text-[20px] text-info" aria-hidden="true">location_on</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-headline text-headline-lg text-on-surface tabular-nums">۲</span>
+              <span class="text-body-sm text-on-surface-variant">بازدید ثبت‌شده (۱ غیبت)</span>
+            </div>
+            <span class="inline-block text-label-sm font-label text-warning">هشدار: ۱ غیبت تا تمدید اجباری</span>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-md p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">موارد نیازمند اصلاح</span>
+              <span class="material-symbols-outlined text-[20px] text-danger" aria-hidden="true">assignment_late</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-headline text-headline-lg text-danger tabular-nums">۱</span>
+              <span class="text-body-sm text-on-surface-variant">مورد باز در انتظار ویرایش</span>
+            </div>
+            <span class="inline-block text-label-sm font-label text-on-surface-variant">ثبت‌شده توسط دکتر رضایی</span>
+          </div>
+        </section>
+
+        <!-- State Feedback Container (Success/Error/Loading/Empty) -->
+        <div id="state-success" hidden role="status" class="p-4 rounded-md bg-success-container text-on-success-container border border-outline-variant flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+          <span class="text-body-md">تغییرات پرونده با موفقیت ذخیره و برای بررسی ارسال شد.</span>
+        </div>
+
+        <div id="state-error" hidden role="alert" class="p-4 rounded-md bg-danger-container text-on-danger-container border border-outline-variant flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-danger" aria-hidden="true">wifi_off</span>
+            <span class="text-body-md">خطا در دریافت اطلاعات پرونده از سرور دانشگاه. لطفاً دوباره تلاش کنید.</span>
+          </div>
+          <button type="button" onclick="setWorkspaceState(&#39;normal&#39;)" class="px-3 py-1.5 rounded bg-danger text-on-danger text-label-md font-label">تلاش مجدد</button>
+        </div>
+
+        <div id="state-loading" hidden class="bg-surface border border-outline-variant rounded-md p-6 space-y-4" aria-busy="true">
+          <div class="h-5 w-1/3 rounded bg-surface-container-high"></div>
+          <div class="h-4 w-full rounded bg-surface-container"></div>
+          <div class="h-4 w-5/6 rounded bg-surface-container"></div>
+          <div class="h-24 w-full rounded bg-surface-container-low"></div>
+        </div>
+
+        <div id="state-empty" hidden class="bg-surface border border-outline-variant rounded-md p-10 flex flex-col items-center text-center gap-3">
+          <span class="material-symbols-outlined text-[40px] text-on-surface-variant" aria-hidden="true">folder_off</span>
+          <h2 class="font-title text-title-md text-on-surface">هنوز گزارشی در این بخش ثبت نشده است</h2>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-md">برای شروع ثبت ساعات کارآموزی، اولین گزارش روزانه خود را ایجاد کنید.</p>
+          <button type="button" onclick="setWorkspaceState(&#39;normal&#39;)" class="px-4 py-2 rounded bg-primary text-on-primary text-label-lg font-label">ایجاد اولین گزارش</button>
+        </div>
+
+        <!-- Case Detail Tabs (Normal View) -->
+        <section id="state-normal" class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+          <div role="tablist" aria-label="بخش‌های پرونده کارآموزی" class="flex items-center overflow-x-auto border-b border-outline-variant bg-surface-container-low px-2">
+            <button type="button" role="tab" aria-selected="true" onclick="switchTab(&#39;reports&#39;)" class="tab-btn px-4 py-3 text-label-md font-label border-b-2 border-primary text-primary whitespace-nowrap" data-tab="reports">گزارش‌های روزانه</button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab(&#39;summary&#39;)" class="tab-btn px-4 py-3 text-label-md font-label border-b-2 border-transparent text-on-surface-variant hover:text-on-surface whitespace-nowrap" data-tab="summary">خلاصه و محل کارآموزی</button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab(&#39;schedule&#39;)" class="tab-btn px-4 py-3 text-label-md font-label border-b-2 border-transparent text-on-surface-variant hover:text-on-surface whitespace-nowrap" data-tab="schedule">برنامه زمان‌بندی</button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab(&#39;visits&#39;)" class="tab-btn px-4 py-3 text-label-md font-label border-b-2 border-transparent text-on-surface-variant hover:text-on-surface whitespace-nowrap" data-tab="visits">بازدیدها</button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab(&#39;docs&#39;)" class="tab-btn px-4 py-3 text-label-md font-label border-b-2 border-transparent text-on-surface-variant hover:text-on-surface whitespace-nowrap" data-tab="docs">مدارک و گزارش نهایی</button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab(&#39;revisions&#39;)" class="tab-btn px-4 py-3 text-label-md font-label border-b-2 border-transparent text-on-surface-variant hover:text-on-surface whitespace-nowrap" data-tab="revisions">اصلاحات (۱)</button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab(&#39;comments&#39;)" class="tab-btn px-4 py-3 text-label-md font-label border-b-2 border-transparent text-on-surface-variant hover:text-on-surface whitespace-nowrap" data-tab="comments">نظرات</button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab(&#39;evaluation&#39;)" class="tab-btn px-4 py-3 text-label-md font-label border-b-2 border-transparent text-on-surface-variant hover:text-on-surface whitespace-nowrap" data-tab="evaluation">ارزیابی</button>
+          </div>
+
+          <!-- Tab Panel: Daily Reports -->
+          <div id="tab-reports" class="tab-panel p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">فهرست گزارش‌های روزانه</h2>
+              <span class="text-body-sm text-on-surface-variant">نمایش ۳ گزارش اخیر</span>
+            </div>
+            <div class="overflow-x-auto border border-outline-variant rounded">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-surface-container border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-2.5 text-label-md font-label text-on-surface-variant">تاریخ</th>
+                    <th scope="col" class="px-4 py-2.5 text-label-md font-label text-on-surface-variant">شرح فعالیت</th>
+                    <th scope="col" class="px-4 py-2.5 text-label-md font-label text-on-surface-variant">ساعت</th>
+                    <th scope="col" class="px-4 py-2.5 text-label-md font-label text-on-surface-variant">وضعیت</th>
+                    <th scope="col" class="px-4 py-2.5 text-label-md font-label text-on-surface-variant">عملیات</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container-low">
+                    <td class="px-4 py-3"><span dir="ltr" class="font-mono text-mono-md tabular-nums">1404/08/14</span></td>
+                    <td class="px-4 py-3 text-body-md text-on-surface">پیاده‌سازی ماژول احراز هویت و تست واحد</td>
+                    <td class="px-4 py-3 text-body-md tabular-nums">۶ ساعت</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm font-label">نیازمند اصلاح</span></td>
+                    <td class="px-4 py-3"><button type="button" class="text-primary font-label text-label-md hover:underline">ویرایش</button></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low">
+                    <td class="px-4 py-3"><span dir="ltr" class="font-mono text-mono-md tabular-nums">1404/08/12</span></td>
+                    <td class="px-4 py-3 text-body-md text-on-surface">طراحی جداول پایگاه داده و مستندسازی API</td>
+                    <td class="px-4 py-3 text-body-md tabular-nums">۷ ساعت</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm font-label">تأییدشده</span></td>
+                    <td class="px-4 py-3"><button type="button" class="text-on-surface-variant font-label text-label-md hover:underline">جزئیات</button></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low">
+                    <td class="px-4 py-3"><span dir="ltr" class="font-mono text-mono-md tabular-nums">1404/08/10</span></td>
+                    <td class="px-4 py-3 text-body-md text-on-surface">آشنایی با معماری میکروسرویس سازمان</td>
+                    <td class="px-4 py-3 text-body-md tabular-nums">۶ ساعت</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm font-label">تأییدشده</span></td>
+                    <td class="px-4 py-3"><button type="button" class="text-on-surface-variant font-label text-label-md hover:underline">جزئیات</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab Panel: Summary & Workplace -->
+          <div id="tab-summary" hidden class="tab-panel p-5 grid grid-cols-2 gap-6">
+            <div class="space-y-3">
+              <h3 class="font-title text-title-md text-on-surface">مشخصات محل کارآموزی</h3>
+              <dl class="space-y-2 text-body-sm">
+                <div class="flex justify-between py-1.5 border-b border-outline-variant"><dt class="text-on-surface-variant">نام شرکت:</dt><dd class="text-on-surface font-semibold">فناوری اطلاعات پارس</dd></div>
+                <div class="flex justify-between py-1.5 border-b border-outline-variant"><dt class="text-on-surface-variant">سرپرست صنعت:</dt><dd class="text-on-surface">مهندس مهدی کاظمی</dd></div>
+                <div class="flex justify-between py-1.5"><dt class="text-on-surface-variant">ایمیل سرپرست:</dt><dd dir="ltr" class="font-mono text-mono-md text-on-surface">m.kazemi@parstech.ir</dd></div>
+              </dl>
+            </div>
+            <div class="space-y-3">
+              <h3 class="font-title text-title-md text-on-surface">مشخصات استاد راهنما</h3>
+              <dl class="space-y-2 text-body-sm">
+                <div class="flex justify-between py-1.5 border-b border-outline-variant"><dt class="text-on-surface-variant">نام استاد:</dt><dd class="text-on-surface font-semibold">دکتر حسین رضایی</dd></div>
+                <div class="flex justify-between py-1.5 border-b border-outline-variant"><dt class="text-on-surface-variant">گروه آموزشی:</dt><dd class="text-on-surface">مهندسی کامپیوتر</dd></div>
+                <div class="flex justify-between py-1.5"><dt class="text-on-surface-variant">ایمیل دانشگاهی:</dt><dd dir="ltr" class="font-mono text-mono-md text-on-surface">h.rezaei@almas.ac.ir</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Other Tabs (Concise Progressive Disclosure) -->
+          <div id="tab-schedule" hidden class="tab-panel p-5 text-body-md text-on-surface-variant">برنامه زمان‌بندی هفتگی: شنبه‌ها تا چهارشنبه‌ها، ساعت ۰۸:۳۰ تا ۱۶:۳۰ (جمعاً ۲۴۰ ساعت).</div>
+          <div id="tab-visits" hidden class="tab-panel p-5 text-body-md text-on-surface-variant">بازدید اول (<span dir="ltr" class="font-mono">1404/07/25</span>): حضور تأییدشده — بازدید دوم (<span dir="ltr" class="font-mono">1404/08/10</span>): غیبت ثبت‌شده.</div>
+          <div id="tab-docs" hidden class="tab-panel p-5 text-body-md text-on-surface-variant">فرم شماره ۶ و گزارش نهایی پس از تکمیل ۲۴۰ ساعت فعال می‌شوند.</div>
+          <div id="tab-revisions" hidden class="tab-panel p-5 space-y-2">
+            <p class="font-label text-label-md text-danger">درخواست اصلاح گزارش <span dir="ltr" class="font-mono">1404/08/14</span></p>
+            <p class="text-body-sm text-on-surface">توضیح استاد راهنما: لطفاً جزئیات تست واحد و خروجی خطاها را به شرح فعالیت اضافه کنید.</p>
+          </div>
+          <div id="tab-comments" hidden class="tab-panel p-5 text-body-md text-on-surface-variant">پیام استاد راهنما: روند پیشرفت پروژه در سازمان مطلوب است.</div>
+          <div id="tab-evaluation" hidden class="tab-panel p-5 text-body-md text-on-surface-variant">فرم ارزیابی نهایی پس از بارگذاری مدارک نهایی تکمیل خواهد شد.</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.setAttribute('hidden', ''));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.removeAttribute('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tabName;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.classList.toggle('border-primary', active);
+        b.classList.toggle('text-primary', active);
+        b.classList.toggle('border-transparent', !active);
+        b.classList.toggle('text-on-surface-variant', !active);
+      });
+    }
+
+    function setWorkspaceState(state) {
+      ['normal', 'loading', 'empty', 'error', 'success'].forEach(s => {
+        const el = document.getElementById('state-' + s);
+        if (el) {
+          if (s === state || (state === 'success' && s === 'normal')) el.removeAttribute('hidden');
+          else el.setAttribute('hidden', '');
+        }
+      });
+      document.querySelectorAll('.state-btn').forEach(b => {
+        const active = b.dataset.state === state;
+        b.classList.toggle('bg-primary', active);
+        b.classList.toggle('text-on-primary', active);
+        b.classList.toggle('text-on-surface-variant', !active);
+      });
+    }
+  </script>
+
+
+</body></html>
